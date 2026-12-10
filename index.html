@@ -3,154 +3,395 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pet Care Tracker</title>
+    <title>🐾 Pet Care Tracker</title>
+    <!-- Importing a nice font from Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 20px; }
-        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-        h1 { text-align: center; color: #333; }
-        .menu { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
-        button { padding: 10px 15px; cursor: pointer; background-color: #007BFF; color: white; border: none; border-radius: 5px; font-size: 14px; }
-        button:hover { background-color: #0056b3; }
-        .section { display: none; margin-top: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; background: #fafafa; }
-        .section.active { display: block; }
-        input { margin: 5px 0; padding: 8px; width: 100%; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
-        label { font-weight: bold; font-size: 14px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 14px; }
-        th { background-color: #007BFF; color: white; }
-        .error { color: red; font-weight: bold; margin-top: 10px; }
-        .success { color: green; font-weight: bold; margin-top: 10px; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Header */
+        .header {
+            background: #2d3748;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation Menu */
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: #edf2f7;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .menu button {
+            padding: 15px 10px;
+            border: none;
+            background: transparent;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #4a5568;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .menu button:hover {
+            background: #e2e8f0;
+            color: #2b6cb0;
+        }
+
+        .menu button.active-tab {
+            background: white;
+            color: #2b6cb0;
+            border-bottom: 3px solid #2b6cb0;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 20px;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 10px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+            background: #f7fafc;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+        }
+
+        /* Action Buttons */
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Messages */
+        .message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            display: none;
+        }
+
+        .message.error {
+            display: block;
+            background: #fff5f5;
+            color: #c53030;
+            border: 1px solid #feb2b2;
+        }
+
+        .message.success {
+            display: block;
+            background: #f0fff4;
+            color: #2f855a;
+            border: 1px solid #9ae6b4;
+        }
+
+        /* Table Design */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 13px;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        th {
+            background: #f7fafc;
+            color: #4a5568;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: #f7fafc;
+        }
+
+        /* Status Badges */
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge.ok { background: #c6f6d5; color: #22543d; }
+        .badge.feed { background: #feebc8; color: #744210; }
+        .badge.overdue { background: #fed7d7; color: #822727; }
+        .badge.meds-yes { background: #e9d8fd; color: #44337a; }
+        .badge.meds-no { background: #edf2f7; color: #4a5568; }
+        .badge.meds-given { background: #bee3f8; color: #2a4365; }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #a0aec0;
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>🐾 Pet Care Tracker</h1>
+    <div class="header">
+        <h1>🐾 Pet Care Tracker</h1>
+    </div>
     
-    <!-- Menu -->
+    <!-- Navigation Menu -->
     <div class="menu">
-        <button onclick="showSection('add')">1. Add a Pet</button>
-        <button onclick="showSection('feed')">2. Log a Feeding</button>
-        <button onclick="showSection('meds')">3. Give Medication</button>
-        <button onclick="showSection('view')">4. Show All Pets</button>
+        <button id="tab-add" class="active-tab" onclick="showSection('add', this)">1. Add Pet</button>
+        <button id="tab-feed" onclick="showSection('feed', this)">2. Log Feeding</button>
+        <button id="tab-meds" onclick="showSection('meds', this)">3. Give Meds</button>
+        <button id="tab-view" onclick="showSection('view', this)">4. Show All</button>
     </div>
 
-    <!-- Add Pet Section -->
-    <div id="add" class="section active">
-        <h2>Add a Pet</h2>
-        <label>Name:</label>
-        <input type="text" id="petName" placeholder="e.g., Luna">
-        
-        <label>Species:</label>
-        <input type="text" id="petSpecies" placeholder="e.g., Dog">
-        
-        <label>Feed every how many hours?</label>
-        <input type="number" id="petInterval" placeholder="e.g., 8">
-        
-        <label>Hours since last feeding?</label>
-        <input type="number" id="petHoursSince" placeholder="e.g., 3">
-        
-        <label>Is medication due?</label>
-        <select id="petMeds">
-            <option value="1">Yes</option>
-            <option value="0">No</option>
-        </select>
-        
-        <br><br>
-        <button onclick="addPet()">Add Pet</button>
-        <div id="addMessage"></div>
-    </div>
+    <div class="content">
+        <!-- Add Pet Section -->
+        <div id="add" class="section active">
+            <h2>Add a New Pet</h2>
+            <div class="form-group">
+                <label>Name:</label>
+                <input type="text" id="petName" placeholder="e.g., Luna">
+            </div>
+            <div class="form-group">
+                <label>Species:</label>
+                <input type="text" id="petSpecies" placeholder="e.g., Dog">
+            </div>
+            <div class="form-group">
+                <label>Feed every how many hours?</label>
+                <input type="number" id="petInterval" placeholder="e.g., 8">
+            </div>
+            <div class="form-group">
+                <label>Hours since last feeding?</label>
+                <input type="number" id="petHoursSince" placeholder="e.g., 3">
+            </div>
+            <div class="form-group">
+                <label>Is medication due?</label>
+                <select id="petMeds">
+                    <option value="1">Yes, medication is pending</option>
+                    <option value="0">No medication needed</option>
+                </select>
+            </div>
+            <button class="btn" onclick="addPet()">Add Pet</button>
+            <div id="addMessage" class="message"></div>
+        </div>
 
-    <!-- Feed Pet Section -->
-    <div id="feed" class="section">
-        <h2>Log a Feeding</h2>
-        <label>Which pet did you feed?</label>
-        <input type="text" id="feedName" placeholder="Enter pet name">
-        <br><br>
-        <button onclick="feedPet()">Log Feeding</button>
-        <div id="feedMessage"></div>
-    </div>
+        <!-- Feed Pet Section -->
+        <div id="feed" class="section">
+            <h2>Log a Feeding</h2>
+            <div class="form-group">
+                <label>Which pet did you feed?</label>
+                <input type="text" id="feedName" placeholder="Enter pet name exactly">
+            </div>
+            <button class="btn" onclick="feedPet()">Log Feeding</button>
+            <div id="feedMessage" class="message"></div>
+        </div>
 
-    <!-- Give Meds Section -->
-    <div id="meds" class="section">
-        <h2>Give Medication</h2>
-        <label>Which pet got medication?</label>
-        <input type="text" id="medName" placeholder="Enter pet name">
-        <br><br>
-        <button onclick="giveMeds()">Log Medication</button>
-        <div id="medMessage"></div>
-    </div>
+        <!-- Give Meds Section -->
+        <div id="meds" class="section">
+            <h2>Give Medication</h2>
+            <div class="form-group">
+                <label>Which pet got medication?</label>
+                <input type="text" id="medName" placeholder="Enter pet name exactly">
+            </div>
+            <button class="btn" onclick="giveMeds()">Log Medication</button>
+            <div id="medMessage" class="message"></div>
+        </div>
 
-    <!-- View Pets Section -->
-    <div id="view" class="section">
-        <h2>All Pets</h2>
-        <div id="petTableContainer">
-            <p>No pets recorded yet.</p>
+        <!-- View Pets Section -->
+        <div id="view" class="section">
+            <h2>All Pets</h2>
+            <div id="petTableContainer" class="table-wrapper">
+                <div class="empty-state">No pets recorded yet. Add one to get started!</div>
+            </div>
         </div>
     </div>
 </div>
 
 <script>
-    // --- THE DATA (Equivalent to your C++ Arrays) ---
+    // 1 = Pending, 0 = None, 2 = Given
     let names = [];
     let species = [];
     let feedInterval = [];
     let hoursSinceFeed = [];
-    let medsDue = [];
+    let medsStatus = []; 
     let count = 0;
     const MAX_PETS = 50;
 
-    // --- NAVIGATION ---
-    function showSection(id) {
-        // Hide all sections
+    // Navigation with active tab highlighting
+    function showSection(id, btn) {
         document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-        // Show the selected one
         document.getElementById(id).classList.add('active');
         
-        // If they click "View", refresh the table
+        document.querySelectorAll('.menu button').forEach(b => b.classList.remove('active-tab'));
+        btn.classList.add('active-tab');
+        
+        // Hide any lingering messages when switching tabs
+        document.querySelectorAll('.message').forEach(m => {
+            m.className = 'message';
+            m.innerHTML = '';
+        });
+
         if (id === 'view') {
             showAllPets();
         }
     }
 
-    // --- ADD PET (Equivalent to addPet function) ---
     function addPet() {
         let msg = document.getElementById('addMessage');
+        msg.className = 'message'; // reset
 
         if (count >= MAX_PETS) {
-            msg.innerHTML = "<p class='error'>Error: pet list is full.</p>";
+            msg.className = 'message error';
+            msg.innerHTML = "Error: pet list is full.";
             return;
         }
 
-        let name = document.getElementById('petName').value;
-        let kind = document.getElementById('petSpecies').value;
+        let name = document.getElementById('petName').value.trim();
+        let kind = document.getElementById('petSpecies').value.trim();
         let interval = parseInt(document.getElementById('petInterval').value);
         let since = parseInt(document.getElementById('petHoursSince').value);
         let meds = parseInt(document.getElementById('petMeds').value);
 
-        // Validation
         if (name === "" || kind === "") {
-            msg.innerHTML = "<p class='error'>Error: Name and Species cannot be empty.</p>";
+            msg.className = 'message error';
+            msg.innerHTML = "Error: Name and Species cannot be empty.";
             return;
         }
         if (isNaN(interval) || interval < 1) {
-            msg.innerHTML = "<p class='error'>Error: interval must be 1 or more.</p>";
+            msg.className = 'message error';
+            msg.innerHTML = "Error: interval must be 1 or more.";
             return;
         }
         if (isNaN(since) || since < 0) {
-            msg.innerHTML = "<p class='error'>Error: hours since must be 0 or more.</p>";
+            msg.className = 'message error';
+            msg.innerHTML = "Error: hours since must be 0 or more.";
             return;
         }
 
-        // Save to arrays (Parallel Arrays)
         names[count] = name;
         species[count] = kind;
         feedInterval[count] = interval;
         hoursSinceFeed[count] = since;
-        medsDue[count] = meds;
+        medsStatus[count] = meds;
         count++;
 
-        msg.innerHTML = "<p class='success'>Added '" + name + "' the " + kind + ".</p>";
+        msg.className = 'message success';
+        msg.innerHTML = "Successfully added '" + name + "' the " + kind + "!";
         
         // Clear inputs
         document.getElementById('petName').value = "";
@@ -159,87 +400,99 @@
         document.getElementById('petHoursSince').value = "";
     }
 
-    // --- FEED PET (Equivalent to feedPet function) ---
     function feedPet() {
-        let target = document.getElementById('feedName').value;
+        let target = document.getElementById('feedName').value.trim();
         let msg = document.getElementById('feedMessage');
+        msg.className = 'message'; // reset
 
         if (count === 0) {
-            msg.innerHTML = "<p class='error'>No pets recorded yet.</p>";
+            msg.className = 'message error';
+            msg.innerHTML = "No pets recorded yet.";
             return;
         }
 
         for (let i = 0; i < count; i++) {
-            if (names[i] === target) {
+            if (names[i].toLowerCase() === target.toLowerCase()) { // Made case-insensitive for better UX
                 hoursSinceFeed[i] = 0;
-                msg.innerHTML = "<p class='success'>'" + names[i] + "' marked as fed (timer reset).</p>";
+                msg.className = 'message success';
+                msg.innerHTML = "'" + names[i] + "' marked as fed (timer reset).";
                 document.getElementById('feedName').value = "";
                 return;
             }
         }
-        msg.innerHTML = "<p class='error'>Pet '" + target + "' not found.</p>";
+        msg.className = 'message error';
+        msg.innerHTML = "Pet '" + target + "' not found.";
     }
 
-    // --- GIVE MEDS (Equivalent to giveMeds function) ---
     function giveMeds() {
-        let target = document.getElementById('medName').value;
+        let target = document.getElementById('medName').value.trim();
         let msg = document.getElementById('medMessage');
+        msg.className = 'message'; // reset
 
         if (count === 0) {
-            msg.innerHTML = "<p class='error'>No pets recorded yet.</p>";
+            msg.className = 'message error';
+            msg.innerHTML = "No pets recorded yet.";
             return;
         }
 
         for (let i = 0; i < count; i++) {
-            if (names[i] === target) {
-                if (medsDue[i] === 1) {
-                    medsDue[i] = 0;
-                    msg.innerHTML = "<p class='success'>Medication for '" + names[i] + "' marked as given.</p>";
+            if (names[i].toLowerCase() === target.toLowerCase()) {
+                if (medsStatus[i] === 1) {
+                    medsStatus[i] = 2; // Set to 2 (Given)
+                    msg.className = 'message success';
+                    msg.innerHTML = "Medication for '" + names[i] + "' marked as GIVEN.";
+                } else if (medsStatus[i] === 2) {
+                    msg.className = 'message error';
+                    msg.innerHTML = "'" + names[i] + "' has already been given medication.";
                 } else {
-                    msg.innerHTML = "<p class='error'>'" + names[i] + "' has no medication pending.</p>";
+                    msg.className = 'message error';
+                    msg.innerHTML = "'" + names[i] + "' has no medication pending.";
                 }
                 document.getElementById('medName').value = "";
                 return;
             }
         }
-        msg.innerHTML = "<p class='error'>Pet '" + target + "' not found.</p>";
+        msg.className = 'message error';
+        msg.innerHTML = "Pet '" + target + "' not found.";
     }
 
-    // --- SHOW ALL PETS (Equivalent to showAllPets function) ---
     function showAllPets() {
         let container = document.getElementById('petTableContainer');
 
         if (count === 0) {
-            container.innerHTML = "<p>No pets recorded yet.</p>";
+            container.innerHTML = "<div class='empty-state'>No pets recorded yet. Add one to get started!</div>";
             return;
         }
 
         let html = "<table><tr><th>Name</th><th>Species</th><th>Feed Interval</th><th>Hours Since</th><th>Meds</th><th>Status</th></tr>";
 
         for (let i = 0; i < count; i++) {
-            let status = "";
-            let statusColor = "black";
-
+            let statusHtml = "";
+            
             if (hoursSinceFeed[i] > feedInterval[i]) {
-                status = "OVERDUE by " + (hoursSinceFeed[i] - feedInterval[i]) + "h";
-                statusColor = "red";
+                statusHtml = "<span class='badge overdue'>OVERDUE by " + (hoursSinceFeed[i] - feedInterval[i]) + "h</span>";
             } else if (hoursSinceFeed[i] === feedInterval[i]) {
-                status = "FEED NOW";
-                statusColor = "orange";
+                statusHtml = "<span class='badge feed'>FEED NOW</span>";
             } else {
-                status = "OK (" + (feedInterval[i] - hoursSinceFeed[i]) + "h left)";
-                statusColor = "green";
+                statusHtml = "<span class='badge ok'>OK (" + (feedInterval[i] - hoursSinceFeed[i]) + "h left)</span>";
             }
 
-            let medLabel = (medsDue[i] === 1) ? "YES" : "no";
+            let medHtml = "";
+            if (medsStatus[i] === 1) {
+                medHtml = "<span class='badge meds-yes'>Pending</span>";
+            } else if (medsStatus[i] === 2) {
+                medHtml = "<span class='badge meds-given'>GIVEN</span>"; // THIS IS THE NEW STATUS
+            } else {
+                medHtml = "<span class='badge meds-no'>None</span>";
+            }
 
             html += "<tr>";
-            html += "<td>" + names[i] + "</td>";
+            html += "<td><strong>" + names[i] + "</strong></td>";
             html += "<td>" + species[i] + "</td>";
-            html += "<td>" + feedInterval[i] + "</td>";
-            html += "<td>" + hoursSinceFeed[i] + "</td>";
-            html += "<td>" + medLabel + "</td>";
-            html += "<td style='color:" + statusColor + "; font-weight:bold;'>" + status + "</td>";
+            html += "<td>" + feedInterval[i] + " hrs</td>";
+            html += "<td>" + hoursSinceFeed[i] + " hrs</td>";
+            html += "<td>" + medHtml + "</td>";
+            html += "<td>" + statusHtml + "</td>";
             html += "</tr>";
         }
 
