@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Care Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; }
+        .menu { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+        button { padding: 10px 15px; cursor: pointer; background-color: #007BFF; color: white; border: none; border-radius: 5px; font-size: 14px; }
+        button:hover { background-color: #0056b3; }
+        .section { display: none; margin-top: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; background: #fafafa; }
+        .section.active { display: block; }
+        input { margin: 5px 0; padding: 8px; width: 100%; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        label { font-weight: bold; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 14px; }
+        th { background-color: #007BFF; color: white; }
+        .error { color: red; font-weight: bold; margin-top: 10px; }
+        .success { color: green; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🐾 Pet Care Tracker</h1>
+    
+    <!-- Menu -->
+    <div class="menu">
+        <button onclick="showSection('add')">1. Add a Pet</button>
+        <button onclick="showSection('feed')">2. Log a Feeding</button>
+        <button onclick="showSection('meds')">3. Give Medication</button>
+        <button onclick="showSection('view')">4. Show All Pets</button>
+    </div>
+
+    <!-- Add Pet Section -->
+    <div id="add" class="section active">
+        <h2>Add a Pet</h2>
+        <label>Name:</label>
+        <input type="text" id="petName" placeholder="e.g., Luna">
+        
+        <label>Species:</label>
+        <input type="text" id="petSpecies" placeholder="e.g., Dog">
+        
+        <label>Feed every how many hours?</label>
+        <input type="number" id="petInterval" placeholder="e.g., 8">
+        
+        <label>Hours since last feeding?</label>
+        <input type="number" id="petHoursSince" placeholder="e.g., 3">
+        
+        <label>Is medication due?</label>
+        <select id="petMeds">
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+        
+        <br><br>
+        <button onclick="addPet()">Add Pet</button>
+        <div id="addMessage"></div>
+    </div>
+
+    <!-- Feed Pet Section -->
+    <div id="feed" class="section">
+        <h2>Log a Feeding</h2>
+        <label>Which pet did you feed?</label>
+        <input type="text" id="feedName" placeholder="Enter pet name">
+        <br><br>
+        <button onclick="feedPet()">Log Feeding</button>
+        <div id="feedMessage"></div>
+    </div>
+
+    <!-- Give Meds Section -->
+    <div id="meds" class="section">
+        <h2>Give Medication</h2>
+        <label>Which pet got medication?</label>
+        <input type="text" id="medName" placeholder="Enter pet name">
+        <br><br>
+        <button onclick="giveMeds()">Log Medication</button>
+        <div id="medMessage"></div>
+    </div>
+
+    <!-- View Pets Section -->
+    <div id="view" class="section">
+        <h2>All Pets</h2>
+        <div id="petTableContainer">
+            <p>No pets recorded yet.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- THE DATA (Equivalent to your C++ Arrays) ---
+    let names = [];
+    let species = [];
+    let feedInterval = [];
+    let hoursSinceFeed = [];
+    let medsDue = [];
+    let count = 0;
+    const MAX_PETS = 50;
+
+    // --- NAVIGATION ---
+    function showSection(id) {
+        // Hide all sections
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        // Show the selected one
+        document.getElementById(id).classList.add('active');
+        
+        // If they click "View", refresh the table
+        if (id === 'view') {
+            showAllPets();
+        }
+    }
+
+    // --- ADD PET (Equivalent to addPet function) ---
+    function addPet() {
+        let msg = document.getElementById('addMessage');
+
+        if (count >= MAX_PETS) {
+            msg.innerHTML = "<p class='error'>Error: pet list is full.</p>";
+            return;
+        }
+
+        let name = document.getElementById('petName').value;
+        let kind = document.getElementById('petSpecies').value;
+        let interval = parseInt(document.getElementById('petInterval').value);
+        let since = parseInt(document.getElementById('petHoursSince').value);
+        let meds = parseInt(document.getElementById('petMeds').value);
+
+        // Validation
+        if (name === "" || kind === "") {
+            msg.innerHTML = "<p class='error'>Error: Name and Species cannot be empty.</p>";
+            return;
+        }
+        if (isNaN(interval) || interval < 1) {
+            msg.innerHTML = "<p class='error'>Error: interval must be 1 or more.</p>";
+            return;
+        }
+        if (isNaN(since) || since < 0) {
+            msg.innerHTML = "<p class='error'>Error: hours since must be 0 or more.</p>";
+            return;
+        }
+
+        // Save to arrays (Parallel Arrays)
+        names[count] = name;
+        species[count] = kind;
+        feedInterval[count] = interval;
+        hoursSinceFeed[count] = since;
+        medsDue[count] = meds;
+        count++;
+
+        msg.innerHTML = "<p class='success'>Added '" + name + "' the " + kind + ".</p>";
+        
+        // Clear inputs
+        document.getElementById('petName').value = "";
+        document.getElementById('petSpecies').value = "";
+        document.getElementById('petInterval').value = "";
+        document.getElementById('petHoursSince').value = "";
+    }
+
+    // --- FEED PET (Equivalent to feedPet function) ---
+    function feedPet() {
+        let target = document.getElementById('feedName').value;
+        let msg = document.getElementById('feedMessage');
+
+        if (count === 0) {
+            msg.innerHTML = "<p class='error'>No pets recorded yet.</p>";
+            return;
+        }
+
+        for (let i = 0; i < count; i++) {
+            if (names[i] === target) {
+                hoursSinceFeed[i] = 0;
+                msg.innerHTML = "<p class='success'>'" + names[i] + "' marked as fed (timer reset).</p>";
+                document.getElementById('feedName').value = "";
+                return;
+            }
+        }
+        msg.innerHTML = "<p class='error'>Pet '" + target + "' not found.</p>";
+    }
+
+    // --- GIVE MEDS (Equivalent to giveMeds function) ---
+    function giveMeds() {
+        let target = document.getElementById('medName').value;
+        let msg = document.getElementById('medMessage');
+
+        if (count === 0) {
+            msg.innerHTML = "<p class='error'>No pets recorded yet.</p>";
+            return;
+        }
+
+        for (let i = 0; i < count; i++) {
+            if (names[i] === target) {
+                if (medsDue[i] === 1) {
+                    medsDue[i] = 0;
+                    msg.innerHTML = "<p class='success'>Medication for '" + names[i] + "' marked as given.</p>";
+                } else {
+                    msg.innerHTML = "<p class='error'>'" + names[i] + "' has no medication pending.</p>";
+                }
+                document.getElementById('medName').value = "";
+                return;
+            }
+        }
+        msg.innerHTML = "<p class='error'>Pet '" + target + "' not found.</p>";
+    }
+
+    // --- SHOW ALL PETS (Equivalent to showAllPets function) ---
+    function showAllPets() {
+        let container = document.getElementById('petTableContainer');
+
+        if (count === 0) {
+            container.innerHTML = "<p>No pets recorded yet.</p>";
+            return;
+        }
+
+        let html = "<table><tr><th>Name</th><th>Species</th><th>Feed Interval</th><th>Hours Since</th><th>Meds</th><th>Status</th></tr>";
+
+        for (let i = 0; i < count; i++) {
+            let status = "";
+            let statusColor = "black";
+
+            if (hoursSinceFeed[i] > feedInterval[i]) {
+                status = "OVERDUE by " + (hoursSinceFeed[i] - feedInterval[i]) + "h";
+                statusColor = "red";
+            } else if (hoursSinceFeed[i] === feedInterval[i]) {
+                status = "FEED NOW";
+                statusColor = "orange";
+            } else {
+                status = "OK (" + (feedInterval[i] - hoursSinceFeed[i]) + "h left)";
+                statusColor = "green";
+            }
+
+            let medLabel = (medsDue[i] === 1) ? "YES" : "no";
+
+            html += "<tr>";
+            html += "<td>" + names[i] + "</td>";
+            html += "<td>" + species[i] + "</td>";
+            html += "<td>" + feedInterval[i] + "</td>";
+            html += "<td>" + hoursSinceFeed[i] + "</td>";
+            html += "<td>" + medLabel + "</td>";
+            html += "<td style='color:" + statusColor + "; font-weight:bold;'>" + status + "</td>";
+            html += "</tr>";
+        }
+
+        html += "</table>";
+        container.innerHTML = html;
+    }
+</script>
+
+</body>
+</html>
