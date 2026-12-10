@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🐾 Pet Care Tracker</title>
-    <!-- Importing a nice font from Google -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         * {
@@ -15,7 +14,10 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-color: #9d7fea;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'%3E%3Cpath d='M18 18c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm8-10c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm10 10c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm-4 6c0 0-3 5-3 8 0 2.2 2.2 4 5 4s5-1.8 5-4c0-3-3-8-3-8s-1.5-2-4-2-4 2-4 2z'/%3E%3C/g%3E%3C/svg%3E"),
+                linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -25,92 +27,94 @@
         }
 
         .container {
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
             width: 100%;
             max-width: 900px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 5px 15px rgba(0, 0, 0, 0.05);
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.5);
         }
 
-        /* Top Header */
         .header {
-            background: #2d3748;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 25px;
+            padding: 30px;
             text-align: center;
         }
 
         .header h1 {
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 600;
             letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
 
-        /* Navigation Menu */
         .menu {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            background: #edf2f7;
+            background: #f8f9fa;
             border-bottom: 1px solid #e2e8f0;
         }
 
         .menu button {
-            padding: 15px 10px;
+            padding: 16px 10px;
             border: none;
             background: transparent;
             font-family: 'Poppins', sans-serif;
             font-size: 14px;
             font-weight: 600;
-            color: #4a5568;
+            color: #718096;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.3s ease;
             border-bottom: 3px solid transparent;
         }
 
         .menu button:hover {
-            background: #e2e8f0;
-            color: #2b6cb0;
+            background: #edf2f7;
+            color: #667eea;
         }
 
         .menu button.active-tab {
             background: white;
-            color: #2b6cb0;
-            border-bottom: 3px solid #2b6cb0;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
         }
 
-        /* Content Area */
         .content {
-            padding: 30px;
+            padding: 35px;
         }
 
         .section {
             display: none;
-            animation: fadeIn 0.3s ease;
+            animation: slideUp 0.4s ease;
         }
 
         .section.active {
             display: block;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         h2 {
             color: #2d3748;
-            margin-bottom: 20px;
-            font-size: 20px;
+            margin-bottom: 25px;
+            font-size: 22px;
             border-bottom: 2px solid #edf2f7;
             padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        /* Form Elements */
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 18px;
         }
 
         label {
@@ -118,77 +122,102 @@
             font-size: 13px;
             font-weight: 600;
             color: #4a5568;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
 
         input, select {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e0;
-            border-radius: 8px;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
             font-family: 'Poppins', sans-serif;
             font-size: 14px;
-            transition: border-color 0.2s ease;
-            background: #f7fafc;
+            transition: all 0.3s ease;
+            background: #f8fafc;
         }
 
         input:focus, select:focus {
             outline: none;
             border-color: #667eea;
             background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
 
-        /* Action Buttons */
+        /* Live Image Preview Container */
+        #imagePreviewContainer {
+            display: none;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        #imagePreview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #667eea;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
         .btn {
-            background: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
-            padding: 12px 20px;
-            border-radius: 8px;
+            padding: 14px 20px;
+            border-radius: 10px;
             font-family: 'Poppins', sans-serif;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.3s ease;
             width: 100%;
-            margin-top: 10px;
+            margin-top: 15px;
+            box-shadow: 0 4px 6px rgba(102, 126, 234, 0.2);
         }
 
         .btn:hover {
-            background: #5a67d8;
             transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
         }
 
-        /* Messages */
+        .btn:active {
+            transform: translateY(0);
+        }
+
         .message {
-            margin-top: 15px;
-            padding: 12px;
-            border-radius: 8px;
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 10px;
             font-weight: 600;
             font-size: 14px;
             display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .message.error {
             display: block;
             background: #fff5f5;
             color: #c53030;
-            border: 1px solid #feb2b2;
+            border-left: 4px solid #c53030;
         }
 
         .message.success {
             display: block;
             background: #f0fff4;
             color: #2f855a;
-            border: 1px solid #9ae6b4;
+            border-left: 4px solid #2f855a;
         }
 
-        /* Table Design */
         .table-wrapper {
             overflow-x: auto;
-            border-radius: 8px;
+            border-radius: 12px;
             border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
         }
 
         table {
@@ -198,33 +227,55 @@
         }
 
         th, td {
-            padding: 12px 15px;
+            padding: 15px;
             text-align: left;
-            font-size: 13px;
+            font-size: 14px;
             border-bottom: 1px solid #edf2f7;
+            vertical-align: middle;
         }
 
         th {
-            background: #f7fafc;
+            background: #f8fafc;
             color: #4a5568;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            font-size: 12px;
         }
 
         tr:last-child td {
             border-bottom: none;
         }
 
-        tr:hover {
-            background: #f7fafc;
+        tr {
+            transition: background 0.2s ease;
         }
 
-        /* Status Badges */
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        /* Table Avatar Image Styling */
+        .pet-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            background-color: #edf2f7; /* fallback color if image fails */
+        }
+
+        .pet-name-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
         .badge {
-            padding: 5px 10px;
+            padding: 6px 12px;
             border-radius: 20px;
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 600;
             display: inline-block;
         }
@@ -236,11 +287,17 @@
         .badge.meds-no { background: #edf2f7; color: #4a5568; }
         .badge.meds-given { background: #bee3f8; color: #2a4365; }
 
-        /* Empty State */
         .empty-state {
             text-align: center;
-            padding: 40px 20px;
+            padding: 50px 20px;
             color: #a0aec0;
+            font-size: 15px;
+        }
+        
+        .empty-state span {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 10px;
         }
     </style>
 </head>
@@ -251,7 +308,6 @@
         <h1>🐾 Pet Care Tracker</h1>
     </div>
     
-    <!-- Navigation Menu -->
     <div class="menu">
         <button id="tab-add" class="active-tab" onclick="showSection('add', this)">1. Add Pet</button>
         <button id="tab-feed" onclick="showSection('feed', this)">2. Log Feeding</button>
@@ -260,9 +316,8 @@
     </div>
 
     <div class="content">
-        <!-- Add Pet Section -->
         <div id="add" class="section active">
-            <h2>Add a New Pet</h2>
+            <h2>➕ Add a New Pet</h2>
             <div class="form-group">
                 <label>Name:</label>
                 <input type="text" id="petName" placeholder="e.g., Luna">
@@ -270,6 +325,14 @@
             <div class="form-group">
                 <label>Species:</label>
                 <input type="text" id="petSpecies" placeholder="e.g., Dog">
+            </div>
+            <div class="form-group">
+                <label>Pet Image URL (Optional):</label>
+                <!-- Added an oninput event to trigger the live preview -->
+                <input type="url" id="petImage" placeholder="Paste an image link (e.g., https://.../dog.jpg)" oninput="previewImage()">
+                <div id="imagePreviewContainer">
+                    <img id="imagePreview" src="" alt="Preview" onerror="this.parentElement.style.display='none'">
+                </div>
             </div>
             <div class="form-group">
                 <label>Feed every how many hours?</label>
@@ -286,13 +349,12 @@
                     <option value="0">No medication needed</option>
                 </select>
             </div>
-            <button class="btn" onclick="addPet()">Add Pet</button>
+            <button class="btn" onclick="addPet()">Add Pet 🐶</button>
             <div id="addMessage" class="message"></div>
         </div>
 
-        <!-- Feed Pet Section -->
         <div id="feed" class="section">
-            <h2>Log a Feeding</h2>
+            <h2>🍽️ Log a Feeding</h2>
             <div class="form-group">
                 <label>Which pet did you feed?</label>
                 <input type="text" id="feedName" placeholder="Enter pet name exactly">
@@ -301,9 +363,8 @@
             <div id="feedMessage" class="message"></div>
         </div>
 
-        <!-- Give Meds Section -->
         <div id="meds" class="section">
-            <h2>Give Medication</h2>
+            <h2>💊 Give Medication</h2>
             <div class="form-group">
                 <label>Which pet got medication?</label>
                 <input type="text" id="medName" placeholder="Enter pet name exactly">
@@ -312,27 +373,42 @@
             <div id="medMessage" class="message"></div>
         </div>
 
-        <!-- View Pets Section -->
         <div id="view" class="section">
-            <h2>All Pets</h2>
+            <h2>📋 All Pets</h2>
             <div id="petTableContainer" class="table-wrapper">
-                <div class="empty-state">No pets recorded yet. Add one to get started!</div>
+                <div class="empty-state">
+                    <span>🐾</span>
+                    No pets recorded yet. Add one to get started!
+                </div>
             </div>
         </div>
     </div>
 </div>
 
 <script>
-    // 1 = Pending, 0 = None, 2 = Given
     let names = [];
     let species = [];
+    let images = []; 
     let feedInterval = [];
     let hoursSinceFeed = [];
     let medsStatus = []; 
     let count = 0;
     const MAX_PETS = 50;
 
-    // Navigation with active tab highlighting
+    // Function to show a live preview of the image in the form
+    function previewImage() {
+        let url = document.getElementById('petImage').value.trim();
+        let container = document.getElementById('imagePreviewContainer');
+        let img = document.getElementById('imagePreview');
+        
+        if (url !== "") {
+            img.src = url;
+            container.style.display = 'block';
+        } else {
+            container.style.display = 'none';
+        }
+    }
+
     function showSection(id, btn) {
         document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
         document.getElementById(id).classList.add('active');
@@ -340,7 +416,6 @@
         document.querySelectorAll('.menu button').forEach(b => b.classList.remove('active-tab'));
         btn.classList.add('active-tab');
         
-        // Hide any lingering messages when switching tabs
         document.querySelectorAll('.message').forEach(m => {
             m.className = 'message';
             m.innerHTML = '';
@@ -353,7 +428,7 @@
 
     function addPet() {
         let msg = document.getElementById('addMessage');
-        msg.className = 'message'; // reset
+        msg.className = 'message';
 
         if (count >= MAX_PETS) {
             msg.className = 'message error';
@@ -363,6 +438,7 @@
 
         let name = document.getElementById('petName').value.trim();
         let kind = document.getElementById('petSpecies').value.trim();
+        let imgUrl = document.getElementById('petImage').value.trim(); 
         let interval = parseInt(document.getElementById('petInterval').value);
         let since = parseInt(document.getElementById('petHoursSince').value);
         let meds = parseInt(document.getElementById('petMeds').value);
@@ -385,25 +461,28 @@
 
         names[count] = name;
         species[count] = kind;
+        images[count] = imgUrl; 
         feedInterval[count] = interval;
         hoursSinceFeed[count] = since;
         medsStatus[count] = meds;
         count++;
 
         msg.className = 'message success';
-        msg.innerHTML = "Successfully added '" + name + "' the " + kind + "!";
+        msg.innerHTML = "Successfully added '" + name + "' the " + kind + "! 🎉";
         
-        // Clear inputs
+        // Clear inputs & hide preview
         document.getElementById('petName').value = "";
         document.getElementById('petSpecies').value = "";
+        document.getElementById('petImage').value = "";
         document.getElementById('petInterval').value = "";
         document.getElementById('petHoursSince').value = "";
+        document.getElementById('imagePreviewContainer').style.display = 'none';
     }
 
     function feedPet() {
         let target = document.getElementById('feedName').value.trim();
         let msg = document.getElementById('feedMessage');
-        msg.className = 'message'; // reset
+        msg.className = 'message';
 
         if (count === 0) {
             msg.className = 'message error';
@@ -412,10 +491,10 @@
         }
 
         for (let i = 0; i < count; i++) {
-            if (names[i].toLowerCase() === target.toLowerCase()) { // Made case-insensitive for better UX
+            if (names[i].toLowerCase() === target.toLowerCase()) {
                 hoursSinceFeed[i] = 0;
                 msg.className = 'message success';
-                msg.innerHTML = "'" + names[i] + "' marked as fed (timer reset).";
+                msg.innerHTML = "'" + names[i] + "' marked as fed (timer reset). 😋";
                 document.getElementById('feedName').value = "";
                 return;
             }
@@ -427,7 +506,7 @@
     function giveMeds() {
         let target = document.getElementById('medName').value.trim();
         let msg = document.getElementById('medMessage');
-        msg.className = 'message'; // reset
+        msg.className = 'message';
 
         if (count === 0) {
             msg.className = 'message error';
@@ -438,9 +517,9 @@
         for (let i = 0; i < count; i++) {
             if (names[i].toLowerCase() === target.toLowerCase()) {
                 if (medsStatus[i] === 1) {
-                    medsStatus[i] = 2; // Set to 2 (Given)
+                    medsStatus[i] = 2;
                     msg.className = 'message success';
-                    msg.innerHTML = "Medication for '" + names[i] + "' marked as GIVEN.";
+                    msg.innerHTML = "Medication for '" + names[i] + "' marked as GIVEN. 💊";
                 } else if (medsStatus[i] === 2) {
                     msg.className = 'message error';
                     msg.innerHTML = "'" + names[i] + "' has already been given medication.";
@@ -460,7 +539,7 @@
         let container = document.getElementById('petTableContainer');
 
         if (count === 0) {
-            container.innerHTML = "<div class='empty-state'>No pets recorded yet. Add one to get started!</div>";
+            container.innerHTML = "<div class='empty-state'><span>🐾</span>No pets recorded yet. Add one to get started!</div>";
             return;
         }
 
@@ -481,13 +560,23 @@
             if (medsStatus[i] === 1) {
                 medHtml = "<span class='badge meds-yes'>Pending</span>";
             } else if (medsStatus[i] === 2) {
-                medHtml = "<span class='badge meds-given'>GIVEN</span>"; // THIS IS THE NEW STATUS
+                medHtml = "<span class='badge meds-given'>GIVEN</span>";
             } else {
                 medHtml = "<span class='badge meds-no'>None</span>";
             }
 
+            // 1. Check if an image URL exists
+            let imgHtml = "";
+            if (images[i] !== "") {
+                // 2. Add the image HTML
+                imgHtml = "<img src='" + images[i] + "' class='pet-avatar' alt='Pet' onerror='this.style.display=\"none\"'>";
+            } else {
+                // 3. If no image, show a cute default paw print avatar instead!
+                imgHtml = "<div class='pet-avatar' style='display:flex; justify-content:center; align-items:center; font-size:20px; background:#e2e8f0;'>🐾</div>";
+            }
+
             html += "<tr>";
-            html += "<td><strong>" + names[i] + "</strong></td>";
+            html += "<td><div class='pet-name-cell'>" + imgHtml + "<strong>" + names[i] + "</strong></div></td>";
             html += "<td>" + species[i] + "</td>";
             html += "<td>" + feedInterval[i] + " hrs</td>";
             html += "<td>" + hoursSinceFeed[i] + " hrs</td>";
